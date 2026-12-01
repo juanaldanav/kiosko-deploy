@@ -571,32 +571,20 @@ const getPromoVideoSources = () => {
   const dayOfWeek = today.getDay();
   
   // Videos fijos que van SIEMPRE primero
+  // 1-dic: Hora Feliz y Cumpleanero fuera (marketing).
   const fixedVideos = [
     "./videos/NAVIDAD.mp4",
-    "./videos/HORAFELIZ.mp4",
     "./videos/PASTEL_VAINILLA.mp4",
-    "./videos/CUMPLEANERO.mp4",
   ];
 
-  // 1-dic: martes (minipostres), miercoles (rebanadas) y viernes (copitas) vencieron el 30-nov,
-  // fuera hasta nuevo aviso. Quedan el combo Refresher (lunes) y jueves de roles.
-  const allDailyVideos = [
-    "./videos/KIOSKO_REFRESHER.mp4",
-    "./videos/JUEVES.mp4",
-  ];
-
-  // Video(s) del día
+  // 1-dic: martes (minipostres), miercoles (rebanadas), jueves (roles) y viernes (copitas)
+  // fuera hasta nuevo aviso. Queda el combo baguette/Refresher (sigue vivo en el POS).
   let dailyVideos = [];
   switch(dayOfWeek) {
     case 0: // Domingo
-    case 6: // Sábado
-      dailyVideos = allDailyVideos;
-      break;
     case 1: // Lunes
+    case 6: // Sábado
       dailyVideos = ["./videos/KIOSKO_REFRESHER.mp4"];
-      break;
-    case 4: // Jueves
-      dailyVideos = ["./videos/JUEVES.mp4"];
       break;
   }
 
