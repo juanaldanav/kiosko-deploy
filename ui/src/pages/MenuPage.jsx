@@ -578,17 +578,15 @@ const getPromoVideoSources = () => {
     "./videos/CUMPLEANERO.mp4",
   ];
 
-  // Todos los videos del día (usados completos en finde)
+  // 1-dic: martes (minipostres), miercoles (rebanadas) y viernes (copitas) vencieron el 30-nov,
+  // fuera hasta nuevo aviso. Quedan el combo Refresher (lunes) y jueves de roles.
   const allDailyVideos = [
     "./videos/KIOSKO_REFRESHER.mp4",
-    "./videos/MARTES.mp4",
-    "./videos/MIERCOLES.mp4",
     "./videos/JUEVES.mp4",
-    "./videos/COPITAS.mp4",
   ];
 
   // Video(s) del día
-  let dailyVideos;
+  let dailyVideos = [];
   switch(dayOfWeek) {
     case 0: // Domingo
     case 6: // Sábado
@@ -597,17 +595,8 @@ const getPromoVideoSources = () => {
     case 1: // Lunes
       dailyVideos = ["./videos/KIOSKO_REFRESHER.mp4"];
       break;
-    case 2: // Martes
-      dailyVideos = ["./videos/MARTES.mp4"];
-      break;
-    case 3: // Miércoles
-      dailyVideos = ["./videos/MIERCOLES.mp4"];
-      break;
     case 4: // Jueves
       dailyVideos = ["./videos/JUEVES.mp4"];
-      break;
-    case 5: // Viernes
-      dailyVideos = ["./videos/COPITAS.mp4"];
       break;
   }
 
